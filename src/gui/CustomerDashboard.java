@@ -27,6 +27,7 @@ public class CustomerDashboard extends JFrame {
     private TransferPanel transferPanel;
     private TransactionHistoryPanel historyPanel;
     private ProfilePanel profilePanel;
+    private KycPanel kycPanel;
 
     public CustomerDashboard(Customer customer, BankService bankService, AuthService authService) {
         this.customer = customer;
@@ -40,6 +41,11 @@ public class CustomerDashboard extends JFrame {
         setLocationRelativeTo(null);
 
         initComponents();
+
+        // KYC pending: customer must submit NID before using the account
+        if (isKycLocked()) {
+            switchCard("KYC");
+        }
     }
 
     private void initComponents() {
@@ -58,6 +64,7 @@ public class CustomerDashboard extends JFrame {
         sidebar.addMenuItem("Withdraw Money", "WITHDRAW");
         sidebar.addMenuItem("Transfer Funds", "TRANSFER");
         sidebar.addMenuItem("Transaction History", "HISTORY");
+        sidebar.addMenuItem("KYC Verification", "KYC");
         sidebar.addMenuItem("My Profile", "PROFILE");
 
         rootPanel.add(sidebar, BorderLayout.WEST);
@@ -73,12 +80,14 @@ public class CustomerDashboard extends JFrame {
         transferPanel = new TransferPanel(customer, bankService, authService, refreshAll);
         historyPanel = new TransactionHistoryPanel(customer, bankService.getTransactionService());
         profilePanel = new ProfilePanel(customer, bankService.getAccountService(), authService, this::onProfileUpdated);
+        kycPanel = new KycPanel(customer, bankService.getAccountService(), this::onKycSubmitted);
 
         cardsPanel.add(dashboardPanel, "OVERVIEW");
         cardsPanel.add(depositPanel, "DEPOSIT");
         cardsPanel.add(withdrawPanel, "WITHDRAW");
         cardsPanel.add(transferPanel, "TRANSFER");
         cardsPanel.add(historyPanel, "HISTORY");
+        cardsPanel.add(kycPanel, "KYC");
         cardsPanel.add(profilePanel, "PROFILE");
 
         rootPanel.add(cardsPanel, BorderLayout.CENTER);
@@ -88,6 +97,12 @@ public class CustomerDashboard extends JFrame {
 
     // selected panel and refresh data
     private void switchCard(String key) {
+        if (isKycLocked() && !"KYC".equals(key)) {
+            JOptionPane.showMessageDialog(this,
+                    "Please submit your NID number for KYC to activate your account.",
+                    "KYC Required", JOptionPane.INFORMATION_MESSAGE);
+            key = "KYC";
+        }
         cardLayout.show(cardsPanel, key);
         if (sidebar != null) {
             sidebar.setActiveItem(key);
@@ -119,6 +134,11 @@ public class CustomerDashboard extends JFrame {
                 headerPanel.setSubtitle("Detailed chronological statement of all account activities");
                 historyPanel.loadHistoryData();
                 break;
+            case "KYC":
+                headerPanel.setTitle("KYC Verification");
+                headerPanel.setSubtitle("Submit your NID number to verify your identity");
+                kycPanel.refresh();
+                break;
             case "PROFILE":
                 headerPanel.setTitle("Profile & Security");
                 headerPanel.setSubtitle("Manage contact information and account security password");
@@ -132,6 +152,17 @@ public class CustomerDashboard extends JFrame {
         withdrawPanel.refreshBalance();
         transferPanel.refreshBalance();
         historyPanel.loadHistoryData();
+    }
+
+    // account waits for KYC when the admin approved it but no NID was submitted yet
+    private boolean isKycLocked() {
+        model.Account account = bankService.getAccountService().getAccountByNumber(customer.getAccountNumber());
+        return account != null && account.isKycRequired();
+    }
+
+    private void onKycSubmitted() {
+        refreshAllCustomerViews();
+        switchCard("OVERVIEW");
     }
 
     private void onProfileUpdated() {

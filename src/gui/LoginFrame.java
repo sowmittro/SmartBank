@@ -12,7 +12,7 @@ import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-// Login window open the dashboard for the user role
+// Login window open dashboard
 public class LoginFrame extends JFrame {
     private final BankService bankService;
     private final AuthService authService;
@@ -100,7 +100,7 @@ public class LoginFrame extends JFrame {
         usernameField.addKeyListener(enterListener);
         passwordField.addKeyListener(enterListener);
 
-        loginBtn = new JButton("Sign In to Account");
+        loginBtn = new JButton("Sign In");
         loginBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         loginBtn.setBackground(new Color(37, 99, 235));
         loginBtn.setForeground(Color.WHITE);
@@ -122,7 +122,7 @@ public class LoginFrame extends JFrame {
         forgotBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         forgotBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         forgotBtn.addActionListener(e -> JOptionPane.showMessageDialog(this,
-                "Please contact your branch or call 1234 or 01234567890 for any inquiries.",
+                "Please contact your branch or call 1142 or 01700000000 for any inquiries.",
                 "Forgot Password",
                 JOptionPane.INFORMATION_MESSAGE));
 

@@ -5,6 +5,7 @@ import gui.admin.AllTransactionsPanel;
 import gui.admin.AuditLogPanel;
 import gui.admin.StaffManagementPanel;
 import gui.admin.CustomerManagementPanel;
+import gui.admin.KycApprovalsPanel;
 import gui.admin.PendingApprovalsPanel;
 import gui.components.HeaderPanel;
 import gui.components.Sidebar;
@@ -35,6 +36,7 @@ public class AdminDashboard extends JFrame {
     private AccountManagementPanel accountPanel;
     private CustomerManagementPanel customerPanel;
     private PendingApprovalsPanel pendingPanel;
+    private KycApprovalsPanel kycPanel;
     private AllTransactionsPanel transactionPanel;
     private AuditLogPanel auditPanel;
     private StaffManagementPanel staffPanel;
@@ -69,6 +71,7 @@ public class AdminDashboard extends JFrame {
         sidebar = new Sidebar("ADMINISTRATOR", admin, this::switchCard, this::handleLogout);
         sidebar.addMenuItem("Overview", "OVERVIEW");
         sidebar.addMenuItem("Pending Approvals", "PENDING");
+        sidebar.addMenuItem("KYC Verification", "KYC");
         sidebar.addMenuItem("Account Management", "ACCOUNTS");
         sidebar.addMenuItem("Customer Directory", "CUSTOMERS");
         sidebar.addMenuItem("All Transactions", "TRANSACTIONS");
@@ -82,6 +85,7 @@ public class AdminDashboard extends JFrame {
 
         overviewPanel = createOverviewPanel();
         pendingPanel = new PendingApprovalsPanel(bankService.getAccountService(), admin, this::refreshOverviewData);
+        kycPanel = new KycApprovalsPanel(bankService.getAccountService(), admin, this::refreshOverviewData);
         accountPanel = new AccountManagementPanel(bankService, authService, admin);
         customerPanel = new CustomerManagementPanel(bankService.getAccountService(), authService, admin);
         transactionPanel = new AllTransactionsPanel(bankService.getTransactionService());
@@ -90,6 +94,7 @@ public class AdminDashboard extends JFrame {
 
         cardsPanel.add(overviewPanel, "OVERVIEW");
         cardsPanel.add(pendingPanel, "PENDING");
+        cardsPanel.add(kycPanel, "KYC");
         cardsPanel.add(accountPanel, "ACCOUNTS");
         cardsPanel.add(customerPanel, "CUSTOMERS");
         cardsPanel.add(transactionPanel, "TRANSACTIONS");
@@ -210,6 +215,11 @@ public class AdminDashboard extends JFrame {
                 headerPanel.setTitle("Pending Approvals");
                 headerPanel.setSubtitle("Verify customers who registered themselves before their account goes live");
                 pendingPanel.loadData();
+                break;
+            case "KYC":
+                headerPanel.setTitle("KYC Verification");
+                headerPanel.setSubtitle("Review customer NID submissions and verify or reject them");
+                kycPanel.loadData();
                 break;
             case "ACCOUNTS":
                 headerPanel.setTitle("Account Management");

@@ -7,7 +7,7 @@ import service.AuthService;
 import javax.swing.*;
 import java.awt.*;
 
-// Self registration, pending until admin approval
+// Self registration
 public class RegisterDialog extends JDialog {
     private final AuthService authService;
 
