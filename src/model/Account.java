@@ -63,4 +63,144 @@ public class Account {
     public boolean isKycRequired() {
         return STATUS_KYC_REQUIRED.equalsIgnoreCase(this.status);
     }
+
+    // kyc approve
+    public boolean approve() {
+        if (!isPending()) {
+            return false;
+        }
+        this.status = STATUS_KYC_REQUIRED;
+        return true;
+    }
+
+    public boolean completeKycSubmission() {
+        if (!isKycRequired()) {
+            return false;
+        }
+        this.status = STATUS_ACTIVE;
+        return true;
+    }
+
+    // kyc required
+    public boolean requireKyc() {
+        if (!isActive()) {
+            return false;
+        }
+        this.status = STATUS_KYC_REQUIRED;
+        return true;
+    }
+
+    // kyc rejected
+    public boolean reject() {
+        if (!isPending()) {
+            return false;
+        }
+        this.status = STATUS_REJECTED;
+        return true;
+    }
+
+    public boolean deposit(double amount) {
+        if (!isActive() || amount <= 0) {
+            return false;
+        }
+        this.balance += amount;
+        return true;
+    }
+
+    public boolean withdraw(double amount) {
+        if (!isActive() || amount <= 0 || amount > this.balance) {
+            return false;
+        }
+        this.balance -= amount;
+        return true;
+    }
+
+    public void closeAccount() {
+        this.status = STATUS_CLOSED;
+    }
+
+    // freeze account
+    public boolean freeze() {
+        if (!isActive()) {
+            return false;
+        }
+        this.status = STATUS_FROZEN;
+        return true;
+    }
+
+    public boolean unfreeze() {
+        if (!isFrozen()) {
+            return false;
+        }
+        this.status = STATUS_ACTIVE;
+        return true;
+    }
+
+    public String getBlockedReason() {
+        if (isFrozen()) return "frozen";
+        if (isClosed()) return "closed";
+        if (isPending()) return "pending admin verification";
+        if (isKycRequired()) return "waiting for KYC verification";
+        if (isRejected()) return "rejected";
+        return null;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public String getAccountType() {
+        return accountType;
+    }
+
+    public void setAccountType(String accountType) {
+        this.accountType = accountType;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @Override
+    public String toString() {
+        return "Account{" +
+                "accountNumber='" + accountNumber + '\'' +
+                ", customerId='" + customerId + '\'' +
+                ", accountType='" + accountType + '\'' +
+                ", balance=" + balance +
+                ", status='" + status + '\'' +
+                '}';
+    }
 }
