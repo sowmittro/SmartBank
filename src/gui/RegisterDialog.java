@@ -60,7 +60,7 @@ public class RegisterDialog extends JDialog {
         emailField = new JTextField();
         phoneField = new JTextField();
         addressField = new JTextField();
-        typeCombo = new JComboBox<>(new String[]{"Savings", "Current", "Fixed Deposit"});
+        typeCombo = new JComboBox<>(new String[]{"Savings", "Current", "Student"});
 
         JPanel form = new JPanel(new GridLayout(8, 2, 10, 14));
         form.setBorder(BorderFactory.createEmptyBorder(22, 28, 10, 28));
@@ -68,11 +68,11 @@ public class RegisterDialog extends JDialog {
 
         addRow(form, "Full Name:", nameField);
         addRow(form, "Username:", usernameField);
-        addRow(form, "Password (min 4 chars):", passwordField);
+        addRow(form, "Password (min 4 char):", passwordField);
         addRow(form, "Confirm Password:", confirmField);
         addRow(form, "Email Address:", emailField);
         addRow(form, "Phone Number:", phoneField);
-        addRow(form, "Residential Address:", addressField);
+        addRow(form, "Current Address:", addressField);
         addRow(form, "Account Type:", typeCombo);
 
         add(form, BorderLayout.CENTER);

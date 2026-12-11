@@ -15,7 +15,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-// Customer home balance and recent transaction
+// customer balance and recent transaction
 public class DashboardPanel extends JPanel {
     private final Customer customer;
     private final BankService bankService;
