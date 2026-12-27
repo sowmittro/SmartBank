@@ -160,6 +160,24 @@ SmartBank/
 
 ---
 
+### Projects Screenshot
+
+<p align="center">
+  <img src="images/login.png" width="700">
+</p>
+
+<p align="center">
+  <img src="images/create_account.png" width="700">
+</p>
+
+<p align="center">
+  <img src="images/admin_dashboard.png" width="700">
+</p>
+
+<p align="center">
+  <img src="images/customer_dashboard.png" width="700">
+</p>
+
 ## 7. Step-by-Step Instructions to Run the Project
 
 ### Prerequisites
