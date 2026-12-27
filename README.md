@@ -48,7 +48,7 @@ Data is persistently stored in local **JSON files** using **Google Gson**, runni
 ## 3. Real-World Banking Rules Enforced
 
 1. **Balance Floor:** Account balance can never become negative.
-2. **Positive Transaction Amounts:** Deposits, withdrawals, and transfers must strictly exceed $0.00.
+2. **Positive Transaction Amounts:** Deposits, withdrawals, and transfers must strictly exceed TK 0.00.
 3. **Self-Transfer Prohibition:** Customers cannot transfer funds to their own account.
 4. **Account Validation:** Transfers and deposits to non-existent or invalid accounts are rejected.
 5. **Closed Account Protection:** Closed accounts cannot deposit, withdraw, or receive transfers.
